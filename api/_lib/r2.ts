@@ -1,0 +1,121 @@
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { getR2Config, type R2Config } from "./env";
+import { ApiHttpError } from "./errors";
+
+let cachedClient: S3Client | null = null;
+let cachedFingerprint = "";
+
+function r2Client(config: R2Config): S3Client {
+  const fingerprint = `${config.accountId}:${config.accessKeyId}`;
+  if (!cachedClient || cachedFingerprint !== fingerprint) {
+    cachedClient = new S3Client({
+      region: "auto",
+      endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId: config.accessKeyId,
+        secretAccessKey: config.secretAccessKey,
+      },
+    });
+    cachedFingerprint = fingerprint;
+  }
+  return cachedClient;
+}
+
+function asciiFileName(name: string): string {
+  const cleaned = name.replace(/[^\x20-\x7E]/g, "_").replace(/["\\]/g, "_").trim();
+  return cleaned || "download";
+}
+
+function rfc5987Encode(name: string): string {
+  return encodeURIComponent(name).replace(/['()*]/g, (char) =>
+    `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+}
+
+function contentDisposition(fileName: string): string {
+  return `attachment; filename="${asciiFileName(fileName)}"; filename*=UTF-8''${rfc5987Encode(fileName)}`;
+}
+
+export async function presignUpload(
+  key: string,
+  contentType: string,
+  expiresIn = 600,
+): Promise<string> {
+  const config = getR2Config();
+  return getSignedUrl(
+    r2Client(config),
+    new PutObjectCommand({
+      Bucket: config.bucket,
+      Key: key,
+      ContentType: contentType,
+    }),
+    { expiresIn },
+  );
+}
+
+export async function presignDownload(
+  key: string,
+  fileName: string,
+  expiresIn = 120,
+): Promise<string> {
+  const config = getR2Config();
+  return getSignedUrl(
+    r2Client(config),
+    new GetObjectCommand({
+      Bucket: config.bucket,
+      Key: key,
+      ResponseContentDisposition: contentDisposition(fileName),
+      ResponseContentType: "application/octet-stream",
+    }),
+    { expiresIn },
+  );
+}
+
+export async function presignMediaUrl(key: string, expiresIn = 300): Promise<string> {
+  const config = getR2Config();
+  return getSignedUrl(
+    r2Client(config),
+    new GetObjectCommand({ Bucket: config.bucket, Key: key }),
+    { expiresIn },
+  );
+}
+
+export async function headObjectSize(key: string): Promise<number> {
+  const config = getR2Config();
+  try {
+    const head = await r2Client(config).send(
+      new HeadObjectCommand({ Bucket: config.bucket, Key: key }),
+    );
+    return head.ContentLength ?? 0;
+  } catch (error) {
+    const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata
+      ?.httpStatusCode;
+    if (status === 404) {
+      throw new ApiHttpError(400, "An uploaded file is missing from storage. Upload it again.");
+    }
+    console.error("[r2] head object failed", error);
+    throw new ApiHttpError(502, "Storage is unreachable. Try again in a moment.");
+  }
+}
+
+export async function deleteObject(key: string): Promise<void> {
+  const config = getR2Config();
+  await r2Client(config).send(new DeleteObjectCommand({ Bucket: config.bucket, Key: key }));
+}
+
+export function publicObjectUrl(key: string): string | null {
+  try {
+    const config = getR2Config();
+    if (!config.publicUrl) return null;
+    return `${config.publicUrl.replace(/\/+$/, "")}/${key}`;
+  } catch {
+    return null;
+  }
+}

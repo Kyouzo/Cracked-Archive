@@ -1,0 +1,28 @@
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+const badgeVariants = cva(
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium leading-5",
+  {
+    variants: {
+      variant: {
+        neutral: "border-line bg-white/[0.04] text-muted",
+        accent: "border-accent/25 bg-accent/10 text-accent",
+        success: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
+        warning: "border-amber-400/25 bg-amber-400/10 text-amber-300",
+        danger: "border-danger/25 bg-danger/10 text-danger",
+        outline: "border-line-strong bg-transparent text-muted",
+      },
+    },
+    defaultVariants: {
+      variant: "neutral",
+    },
+  },
+);
+
+export type BadgeProps = React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
+
+export function Badge({ className, variant, ...props }: BadgeProps) {
+  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+}
