@@ -6,6 +6,7 @@ import { Select } from "@/components/ui/select";
 import { PLATFORM_LABELS, PLATFORMS } from "@/shared/schemas";
 import type { BrowseSort } from "@/lib/queries";
 import type { CategoryStat, Platform } from "@/types/models";
+import { cn } from "@/lib/utils";
 
 const SORT_LABELS: Record<BrowseSort, string> = {
   newest: "Newest first",
@@ -27,6 +28,8 @@ export function BrowseFilters({
   categories,
   onReset,
   isFiltered,
+  density = "comfortable",
+  className,
 }: {
   search: string;
   onSearchChange: (value: string) => void;
@@ -40,7 +43,12 @@ export function BrowseFilters({
   categories: CategoryStat[];
   onReset: () => void;
   isFiltered: boolean;
+  /** compact sits inside the sticky header: fixed widths, h-9 controls */
+  density?: "comfortable" | "compact";
+  className?: string;
 }) {
+  const compact = density === "compact";
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSearchSubmit();
@@ -51,9 +59,19 @@ export function BrowseFilters({
       role="search"
       aria-label="Filter releases"
       onSubmit={handleSubmit}
-      className="flex flex-col gap-2 md:flex-row md:items-center"
+      className={cn(
+        compact
+          ? "flex items-center gap-2"
+          : "flex flex-col gap-2 md:flex-row md:items-center",
+        className,
+      )}
     >
-      <div className="relative md:max-w-sm md:flex-1">
+      <div
+        className={cn(
+          "relative",
+          compact ? "w-52 shrink-0 lg:w-60" : "md:max-w-sm md:flex-1",
+        )}
+      >
         <Search
           className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
           aria-hidden="true"
@@ -63,7 +81,7 @@ export function BrowseFilters({
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="Search by title or game"
           aria-label="Search by title or game"
-          className="pl-9 pr-9"
+          className={cn("pl-9 pr-9", compact && "h-9 text-[13px]")}
         />
         {search && (
           <button
@@ -77,12 +95,19 @@ export function BrowseFilters({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 md:flex md:items-center">
-        <div className="md:w-44">
+      <div
+        className={cn(
+          compact
+            ? "flex items-center gap-2"
+            : "grid grid-cols-2 gap-2 md:flex md:items-center",
+        )}
+      >
+        <div className={compact ? "w-40 shrink-0" : "md:w-44"}>
           <Select
             value={category}
             onChange={(event) => onCategoryChange(event.target.value)}
             aria-label="Filter by category"
+            className={cn(compact && "h-9 text-[13px]")}
           >
             <option value="">All categories</option>
             {categories.map((item) => (
@@ -93,11 +118,12 @@ export function BrowseFilters({
           </Select>
         </div>
 
-        <div className="md:w-36">
+        <div className={compact ? "w-32 shrink-0" : "md:w-36"}>
           <Select
             value={platform}
             onChange={(event) => onPlatformChange(event.target.value as Platform | "all")}
             aria-label="Filter by platform"
+            className={cn(compact && "h-9 text-[13px]")}
           >
             <option value="all">All platforms</option>
             {PLATFORMS.map((item) => (
@@ -108,11 +134,16 @@ export function BrowseFilters({
           </Select>
         </div>
 
-        <div className="col-span-2 md:col-span-1 md:w-40">
+        <div
+          className={
+            compact ? "w-36 shrink-0" : "col-span-2 md:col-span-1 md:w-40"
+          }
+        >
           <Select
             value={sort}
             onChange={(event) => onSortChange(event.target.value as BrowseSort)}
             aria-label="Sort releases"
+            className={cn(compact && "h-9 text-[13px]")}
           >
             {(Object.keys(SORT_LABELS) as BrowseSort[]).map((key) => (
               <option key={key} value={key}>
@@ -122,18 +153,30 @@ export function BrowseFilters({
           </Select>
         </div>
 
-        {isFiltered && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={onReset}
-            className="col-span-2 md:col-span-1 md:ml-1"
-          >
-            <SlidersHorizontal />
-            Reset
-          </Button>
-        )}
+        {isFiltered &&
+          (compact ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={onReset}
+              aria-label="Reset filters"
+              className="size-9 shrink-0"
+            >
+              <SlidersHorizontal />
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onReset}
+              className="col-span-2 sm:col-span-1"
+            >
+              <SlidersHorizontal />
+              Reset
+            </Button>
+          ))}
       </div>
     </form>
   );

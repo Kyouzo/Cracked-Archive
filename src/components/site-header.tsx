@@ -2,16 +2,24 @@ import { useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, Search } from "lucide-react";
 import { Brand } from "@/components/brand";
+import { BrowseFilters } from "@/components/browse-filters";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
+import { useBrowseFilters } from "@/lib/use-browse-filters";
 
 function navClass(active: boolean): string {
   return cn(
     "rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
     active ? "text-ink" : "text-muted hover:text-ink",
   );
+}
+
+/** Compact filter bar that lives in the header on /browse (xl and up). */
+function HeaderFilters() {
+  const filters = useBrowseFilters();
+  return <BrowseFilters {...filters} density="compact" className="w-full" />;
 }
 
 export function SiteHeader() {
@@ -43,24 +51,28 @@ export function SiteHeader() {
           </Link>
         </nav>
 
+        {pageOwnsSearch && (
+          <div className="hidden min-w-0 flex-1 xl:flex">
+            <HeaderFilters />
+          </div>
+        )}
+
         <div className="ml-auto flex items-center gap-2">
-          <form
-            onSubmit={handleSearch}
-            role="search"
-            className={cn("relative hidden md:block", pageOwnsSearch && "md:hidden")}
-          >
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
-              aria-hidden="true"
-            />
-            <Input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search releases"
-              aria-label="Search releases"
-              className="h-9 w-52 bg-surface pl-9 text-[13px] lg:w-64"
-            />
-          </form>
+          {!pageOwnsSearch && (
+            <form onSubmit={handleSearch} role="search" className="relative hidden md:block">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
+                aria-hidden="true"
+              />
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search releases"
+                aria-label="Search releases"
+                className="h-9 w-52 bg-surface pl-9 text-[13px] lg:w-64"
+              />
+            </form>
+          )}
 
           {!pageOwnsSearch && (
             <Button asChild variant="ghost" size="icon" className="md:hidden">
