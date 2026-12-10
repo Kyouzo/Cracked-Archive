@@ -22,6 +22,11 @@ function r2Client(config: R2Config): S3Client {
         accessKeyId: config.accessKeyId,
         secretAccessKey: config.secretAccessKey,
       },
+      // SDK v3.729+ signs an empty-body CRC32 by default, which bakes
+      // x-amz-sdk-checksum-algorithm and a placeholder checksum into the URL.
+      // A browser PUT never sends the matching header, so R2 rejects it.
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
     });
     cachedFingerprint = fingerprint;
   }

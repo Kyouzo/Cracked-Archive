@@ -64,13 +64,15 @@ export async function uploadAsset(
     throw new Error(kind === "file" ? "Files are limited to 2 GB." : "Images are limited to 10 MB.");
   }
 
+  const contentType = resolveContentType(file, extension);
+
   const presign = await requestPresignedUpload({
     kind,
     filename: file.name,
-    content_type: resolveContentType(file, extension),
+    content_type: contentType,
     size: file.size,
   });
 
-  await uploadToR2(presign.uploadUrl, file, onProgress);
+  await uploadToR2(presign.uploadUrl, file, contentType, onProgress);
   return { key: presign.key, size: file.size };
 }

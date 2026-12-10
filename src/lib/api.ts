@@ -76,12 +76,15 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
 export function uploadToR2(
   uploadUrl: string,
   file: File,
+  contentType: string,
   onProgress?: (percent: number) => void,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = new XMLHttpRequest();
     request.open("PUT", uploadUrl, true);
-    request.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    // Must match the content_type the server signed; browsers report "" for
+    // .exe/.dll/.ipa, which would break the signature.
+    request.setRequestHeader("Content-Type", contentType);
 
     request.upload.onprogress = (event) => {
       if (!event.lengthComputable) return;
