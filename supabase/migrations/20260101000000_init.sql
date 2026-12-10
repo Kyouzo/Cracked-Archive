@@ -291,8 +291,30 @@ from public.categories c
 left join public.downloads d on d.category_id = c.id
 group by c.id;
 
-grant select on public.public_stats to anon, authenticated;
-grant select on public.category_stats to anon, authenticated;
+grant select on public.public_stats to anon, authenticated, service_role;
+grant select on public.category_stats to anon, authenticated, service_role;
+
+-- ---------------------------------------------------------------------------
+-- Table privileges
+-- RLS decides which rows a role may touch, but PostgREST still needs table
+-- GRANTs before it evaluates policies. The security_invoker views also run
+-- with the caller's rights, so anon needs SELECT on the underlying tables.
+-- ---------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select on public.categories to anon, authenticated;
+grant select on public.downloads to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant select on public.download_logs to authenticated;
+
+grant insert, update, delete on public.categories to authenticated;
+grant insert, update, delete on public.downloads to authenticated;
+
+grant all privileges on public.profiles to service_role;
+grant all privileges on public.categories to service_role;
+grant all privileges on public.downloads to service_role;
+grant all privileges on public.download_logs to service_role;
 
 -- ---------------------------------------------------------------------------
 -- Seed categories
