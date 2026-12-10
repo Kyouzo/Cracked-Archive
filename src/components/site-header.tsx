@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, Search } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,11 @@ function navClass(active: boolean): string {
 export function SiteHeader() {
   const { isAdmin } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [search, setSearch] = useState("");
+
+  // The browse page owns its own search field, so this one steps aside there.
+  const pageOwnsSearch = pathname === "/browse";
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,7 +47,7 @@ export function SiteHeader() {
           <form
             onSubmit={handleSearch}
             role="search"
-            className="relative hidden md:block"
+            className={cn("relative hidden md:block", pageOwnsSearch && "md:hidden")}
           >
             <Search
               className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
@@ -58,11 +62,13 @@ export function SiteHeader() {
             />
           </form>
 
-          <Button asChild variant="ghost" size="icon" className="md:hidden">
-            <Link to="/browse" aria-label="Search releases">
-              <Search />
-            </Link>
-          </Button>
+          {!pageOwnsSearch && (
+            <Button asChild variant="ghost" size="icon" className="md:hidden">
+              <Link to="/browse" aria-label="Search releases">
+                <Search />
+              </Link>
+            </Button>
+          )}
 
           {isAdmin && (
             <Button asChild variant="secondary" size="sm">
