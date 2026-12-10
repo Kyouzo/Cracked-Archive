@@ -19,6 +19,7 @@ export function downloadToInput(download: DownloadWithCategory): DownloadInput {
     changelog: download.changelog,
     installation_instructions: download.installation_instructions,
     requirements: download.requirements,
+    source_url: download.source_url ?? "",
     status: download.status,
   };
 }

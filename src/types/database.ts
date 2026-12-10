@@ -80,6 +80,7 @@ export type Database = {
           changelog: string;
           installation_instructions: string;
           requirements: string;
+          source_url: string | null;
           status: Database["public"]["Enums"]["download_status"];
           download_count: number;
           created_at: string;
@@ -102,6 +103,7 @@ export type Database = {
           changelog?: string;
           installation_instructions?: string;
           requirements?: string;
+          source_url?: string | null;
           status?: Database["public"]["Enums"]["download_status"];
           download_count?: number;
           created_at?: string;
@@ -124,6 +126,7 @@ export type Database = {
           changelog?: string;
           installation_instructions?: string;
           requirements?: string;
+          source_url?: string | null;
           status?: Database["public"]["Enums"]["download_status"];
           download_count?: number;
           created_at?: string;

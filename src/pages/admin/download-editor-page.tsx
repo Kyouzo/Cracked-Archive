@@ -68,6 +68,7 @@ const EMPTY: DownloadInput = {
   changelog: "",
   installation_instructions: "",
   requirements: "",
+  source_url: "",
   status: "draft",
 };
 
@@ -550,6 +551,22 @@ export function DownloadEditorPage() {
                 {...register("requirements")}
               />
               <FieldError message={errors.requirements?.message} />
+            </div>
+
+            <div>
+              <Label htmlFor="source_url">Source code</Label>
+              <Input
+                id="source_url"
+                type="url"
+                inputMode="url"
+                placeholder="https://github.com/user/repo"
+                className="mt-2 font-mono text-[13px]"
+                {...register("source_url")}
+              />
+              <p className="mt-1.5 text-[12px] text-faint">
+                Optional. Links the release page to the original repository or source drop.
+              </p>
+              <FieldError message={errors.source_url?.message} />
             </div>
 
             <div>

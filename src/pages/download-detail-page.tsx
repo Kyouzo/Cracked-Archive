@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  ExternalLink,
   FileArchive,
   PackageOpen,
 } from "lucide-react";
@@ -26,6 +27,17 @@ import { cn } from "@/lib/utils";
 function fileType(name: string): string {
   const extension = name.split(".").pop();
   return extension && extension !== name ? extension.toUpperCase() : "FILE";
+}
+
+/** "github.com/Kyouzo/Cracked-Archive" — host plus path, protocol dropped. */
+function sourceHost(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.host}${path}`;
+  } catch {
+    return url;
+  }
 }
 
 function MetaRow({
@@ -236,7 +248,23 @@ function DownloadBody({ download }: { download: DownloadWithCategory }) {
             </dl>
 
             <div className="border-t border-line p-5">
-              <div className="flex items-start gap-2.5 text-[12px] leading-relaxed text-faint">
+              {download.source_url && (
+                <>
+                  <p className="label-mono">Source</p>
+                  <a
+                    href={download.source_url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-2 flex items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 transition-colors hover:border-line-strong"
+                  >
+                    <span className="min-w-0 truncate font-mono text-[12px] text-muted">
+                      {sourceHost(download.source_url)}
+                    </span>
+                    <ExternalLink className="size-3.5 shrink-0 text-faint" aria-hidden="true" />
+                  </a>
+                </>
+              )}
+              <div className="mt-4 flex items-start gap-2.5 text-[12px] leading-relaxed text-faint">
                 <FileArchive className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <p>
                   Files are stored privately and streamed through a signed redirect. No permanent

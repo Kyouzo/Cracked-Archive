@@ -83,6 +83,19 @@ export const categoryInputSchema = z.object({
 });
 export type CategoryInput = z.infer<typeof categoryInputSchema>;
 
+/**
+ * Optional outbound link to the release's source (GitHub, GitLab, Codeberg...).
+ * Empty string means "no link"; the API stores that as null.
+ */
+export const sourceUrlSchema = z
+  .string()
+  .trim()
+  .max(500, "Keep the link under 500 characters.")
+  .refine(
+    (value) => value === "" || /^https?:\/\/[^\s]+$/i.test(value),
+    "Enter a full URL starting with https://",
+  );
+
 export const downloadInputSchema = z.object({
   title: z
     .string()
@@ -107,6 +120,7 @@ export const downloadInputSchema = z.object({
   changelog: z.string().trim().max(20000),
   installation_instructions: z.string().trim().max(20000),
   requirements: z.string().trim().max(20000),
+  source_url: sourceUrlSchema,
   status: z.enum(DOWNLOAD_STATUSES),
 });
 export type DownloadInput = z.infer<typeof downloadInputSchema>;

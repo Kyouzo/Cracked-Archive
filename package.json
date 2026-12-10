@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --pretty",
+    "typecheck": "tsc -b --pretty && tsc -p tsconfig.api.json --noEmit --pretty",
     "typecheck:api": "tsc -p tsconfig.api.json --noEmit --pretty"
   },
   "dependencies": {

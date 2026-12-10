@@ -14,6 +14,11 @@ export type CategorySummary = {
 
 export type DownloadRecord = Database["public"]["Tables"]["downloads"]["Row"];
 
+/** What actually reaches Postgres: upload keys verified, empty links collapsed to null. */
+export type DownloadPayload = Omit<DownloadInput, "source_url"> & {
+  source_url: string | null;
+};
+
 export type DownloadWithCategory = DownloadRecord & {
   category: CategorySummary | null;
 };
@@ -59,7 +64,7 @@ export async function ensureUniqueSlug(
  * adopts the real file size from storage. Keys must match the generated shape,
  * which keeps callers from pointing records at arbitrary bucket paths.
  */
-export async function verifyUploadKeys(input: DownloadInput): Promise<DownloadInput> {
+export async function verifyUploadKeys(input: DownloadInput): Promise<DownloadPayload> {
   assertFileKey(input.file_key);
   const actualSize = await headObjectSize(input.file_key);
 
@@ -80,5 +85,9 @@ export async function verifyUploadKeys(input: DownloadInput): Promise<DownloadIn
     await headObjectSize(screenshot);
   }
 
-  return { ...input, file_size: actualSize };
+  return {
+    ...input,
+    file_size: actualSize,
+    source_url: input.source_url === "" ? null : input.source_url,
+  };
 }
