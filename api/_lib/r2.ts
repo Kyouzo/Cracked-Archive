@@ -6,8 +6,8 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { getR2Config, type R2Config } from "./env";
-import { ApiHttpError } from "./errors";
+import { getR2Config, type R2Config } from "./env.js";
+import { ApiHttpError } from "./errors.js";
 
 let cachedClient: S3Client | null = null;
 let cachedFingerprint = "";

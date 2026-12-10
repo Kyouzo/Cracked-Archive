@@ -3,21 +3,21 @@ import { z } from "zod";
 import {
   downloadInputSchema,
   slugify,
-} from "../../../src/shared/schemas";
-import { requireAdmin } from "../../_lib/auth";
+} from "../../../src/shared/schemas.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   ensureUniqueSlug,
   sanitizeSearch,
   verifyUploadKeys,
   type DownloadWithCategory,
-} from "../../_lib/downloads";
+} from "../../_lib/downloads.js";
 import {
   ADMIN_PAGE_SIZE,
   readDownloadQuery,
-} from "../../_lib/downloads-query";
-import { ApiHttpError } from "../../_lib/errors";
-import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http";
-import { adminClient } from "../../_lib/supabase";
+} from "../../_lib/downloads-query.js";
+import { ApiHttpError } from "../../_lib/errors.js";
+import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http.js";
+import { adminClient } from "../../_lib/supabase.js";
 
 const DOWNLOAD_SELECT = "*, category:categories(id,name,slug)";
 

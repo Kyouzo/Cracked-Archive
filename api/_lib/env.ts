@@ -1,4 +1,4 @@
-import { ApiHttpError } from "./errors";
+import { ApiHttpError } from "./errors.js";
 
 type SupabaseConfig = {
   url: string;

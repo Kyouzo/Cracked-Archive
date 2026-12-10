@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "../../src/types/database";
-import { getSupabaseConfig } from "./env";
+import type { Database } from "../../src/types/database.js";
+import { getSupabaseConfig } from "./env.js";
 
 let cached: SupabaseClient<Database> | null = null;
 let cachedFingerprint = "";

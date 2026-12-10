@@ -1,6 +1,6 @@
 import type { VercelRequest } from "@vercel/node";
-import { adminClient } from "./supabase";
-import { ApiHttpError } from "./errors";
+import { adminClient } from "./supabase.js";
+import { ApiHttpError } from "./errors.js";
 
 export type AdminUser = {
   id: string;

@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { categoryInputSchema } from "../../../src/shared/schemas";
-import { requireAdmin } from "../../_lib/auth";
-import { ApiHttpError } from "../../_lib/errors";
-import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http";
-import { adminClient } from "../../_lib/supabase";
+import { categoryInputSchema } from "../../../src/shared/schemas.js";
+import { requireAdmin } from "../../_lib/auth.js";
+import { ApiHttpError } from "../../_lib/errors.js";
+import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http.js";
+import { adminClient } from "../../_lib/supabase.js";
 
 export default withHandler(async (req: VercelRequest, res: VercelResponse) => {
   if (!requireMethod(req, res, ["POST"])) return;

@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { clientIp, requireMethod, withHandler } from "../_lib/http";
-import { ApiHttpError } from "../_lib/errors";
-import { adminClient } from "../_lib/supabase";
-import { presignDownload } from "../_lib/r2";
-import { enforceRateLimit } from "../_lib/rate-limit";
+import { clientIp, requireMethod, withHandler } from "../_lib/http.js";
+import { ApiHttpError } from "../_lib/errors.js";
+import { adminClient } from "../_lib/supabase.js";
+import { presignDownload } from "../_lib/r2.js";
+import { enforceRateLimit } from "../_lib/rate-limit.js";
 
 const idSchema = z.uuid();
 

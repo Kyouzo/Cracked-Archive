@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { ApiHttpError } from "./errors";
+import { ApiHttpError } from "./errors.js";
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const FILE_KEY = new RegExp(`^files/\\d{4}-\\d{2}-\\d{2}/${UUID}\\.[a-z0-9]{1,10}$`);

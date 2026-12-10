@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireAdmin } from "../_lib/auth";
-import { requireMethod, withHandler } from "../_lib/http";
-import { adminClient } from "../_lib/supabase";
-import { ApiHttpError } from "../_lib/errors";
+import { requireAdmin } from "../_lib/auth.js";
+import { requireMethod, withHandler } from "../_lib/http.js";
+import { adminClient } from "../_lib/supabase.js";
+import { ApiHttpError } from "../_lib/errors.js";
 
 type StatsShape = {
   published: number;

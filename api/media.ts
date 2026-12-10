@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { clientIp, queryValue, requireMethod, withHandler } from "./_lib/http";
-import { ApiHttpError } from "./_lib/errors";
-import { assertMediaKey } from "./_lib/storage-keys";
-import { presignMediaUrl } from "./_lib/r2";
-import { enforceRateLimit } from "./_lib/rate-limit";
+import { clientIp, queryValue, requireMethod, withHandler } from "./_lib/http.js";
+import { ApiHttpError } from "./_lib/errors.js";
+import { assertMediaKey } from "./_lib/storage-keys.js";
+import { presignMediaUrl } from "./_lib/r2.js";
+import { enforceRateLimit } from "./_lib/rate-limit.js";
 
 /**
  * Browser-facing media proxy. Keeps R2 (and R2_PUBLIC_URL) server-only by

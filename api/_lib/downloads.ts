@@ -1,10 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "../../src/types/database";
-import type { DownloadInput } from "../../src/shared/schemas";
-import { MAX_FILE_BYTES } from "../../src/shared/schemas";
-import { ApiHttpError } from "./errors";
-import { headObjectSize } from "./r2";
-import { assertFileKey, assertMediaKey } from "./storage-keys";
+import type { Database } from "../../src/types/database.js";
+import type { DownloadInput } from "../../src/shared/schemas.js";
+import { MAX_FILE_BYTES } from "../../src/shared/schemas.js";
+import { ApiHttpError } from "./errors.js";
+import { headObjectSize } from "./r2.js";
+import { assertFileKey, assertMediaKey } from "./storage-keys.js";
 
 export type CategorySummary = {
   id: string;

@@ -3,18 +3,18 @@ import { z } from "zod";
 import {
   downloadInputSchema,
   slugify,
-} from "../../../src/shared/schemas";
-import { requireAdmin } from "../../_lib/auth";
+} from "../../../src/shared/schemas.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   ensureUniqueSlug,
   verifyUploadKeys,
   type DownloadRecord,
   type DownloadWithCategory,
-} from "../../_lib/downloads";
-import { ApiHttpError } from "../../_lib/errors";
-import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http";
-import { deleteObject } from "../../_lib/r2";
-import { adminClient } from "../../_lib/supabase";
+} from "../../_lib/downloads.js";
+import { ApiHttpError } from "../../_lib/errors.js";
+import { parseWith, readJsonBody, requireMethod, withHandler } from "../../_lib/http.js";
+import { deleteObject } from "../../_lib/r2.js";
+import { adminClient } from "../../_lib/supabase.js";
 
 const DOWNLOAD_SELECT = "*, category:categories(id,name,slug)";
 const idSchema = z.uuid();

@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import type { ZodType } from "zod";
-import { ApiHttpError, isApiError } from "./errors";
+import { ApiHttpError, isApiError } from "./errors.js";
 
 type Handler = (req: VercelRequest, res: VercelResponse) => Promise<void> | void;
 

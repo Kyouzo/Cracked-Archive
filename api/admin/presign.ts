@@ -8,12 +8,12 @@ import {
   MAX_FILE_BYTES,
   MAX_IMAGE_BYTES,
   presignInputSchema,
-} from "../../src/shared/schemas";
-import { requireAdmin } from "../_lib/auth";
-import { ApiHttpError } from "../_lib/errors";
-import { parseWith, readJsonBody, requireMethod, withHandler } from "../_lib/http";
-import { presignUpload } from "../_lib/r2";
-import { storageKey } from "../_lib/storage-keys";
+} from "../../src/shared/schemas.js";
+import { requireAdmin } from "../_lib/auth.js";
+import { ApiHttpError } from "../_lib/errors.js";
+import { parseWith, readJsonBody, requireMethod, withHandler } from "../_lib/http.js";
+import { presignUpload } from "../_lib/r2.js";
+import { storageKey } from "../_lib/storage-keys.js";
 
 /**
  * Mints a direct-to-R2 PUT URL after the server has decided the object's
