@@ -14,11 +14,17 @@ export type R2Config = {
 };
 
 export function getSupabaseConfig(): SupabaseConfig {
+  // SUPABASE_URL / SUPABASE_SECRET_KEY are the names the Vercel Supabase
+  // integration adds; the VITE_ and legacy service-role names are fallbacks
+  // for local .env.local setups.
   const url =
-    process.env.VITE_SUPABASE_URL?.trim() ||
     process.env.SUPABASE_URL?.trim() ||
+    process.env.VITE_SUPABASE_URL?.trim() ||
     "";
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || "";
+  const serviceRoleKey =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    "";
 
   if (!url || !serviceRoleKey) {
     throw new ApiHttpError(500, "The server is missing its Supabase credentials.");

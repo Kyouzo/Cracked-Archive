@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
+  // NEXT_PUBLIC_* is required because the Vercel Supabase integration writes
+  // those names. In Vite they only reach the browser when listed here.
+  envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

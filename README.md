@@ -41,9 +41,10 @@ The app degrades gracefully without credentials: public data sections hide and a
 
 | Variable | Scope | Purpose |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL` | client | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | client | Supabase anon key (RLS enforced) |
-| `SUPABASE_SERVICE_ROLE_KEY` | server | Admin API and privileged reads/writes |
+| `VITE_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` | client | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | client | Supabase anon/publishable key (RLS enforced) |
+| `SUPABASE_URL` | server | Supabase project URL (falls back to the VITE_ name) |
+| `SUPABASE_SECRET_KEY` / `SUPABASE_SERVICE_ROLE_KEY` | server | Admin API and privileged reads/writes |
 | `R2_ACCOUNT_ID` | server | Cloudflare account ID |
 | `R2_ACCESS_KEY_ID` | server | R2 token access key |
 | `R2_SECRET_ACCESS_KEY` | server | R2 token secret |
