@@ -124,3 +124,55 @@ export function publicObjectUrl(key: string): string | null {
     return null;
   }
 }
+
+export type StorageProbe = {
+  ok: boolean;
+  bucket: string;
+  wrote: boolean;
+  deleted: boolean;
+  error?: { name: string; status?: number; message: string; code?: string };
+};
+
+/** Round-trips a byte through the bucket so a bad token shows its real error. */
+export async function probeStorage(): Promise<StorageProbe> {
+  const config = getR2Config();
+  const key = `_health/${Date.now()}-${Math.random().toString(36).slice(2)}.txt`;
+  const client = r2Client(config);
+  const result: StorageProbe = { ok: false, bucket: config.bucket, wrote: false, deleted: false };
+
+  try {
+    await client.send(
+      new PutObjectCommand({
+        Bucket: config.bucket,
+        Key: key,
+        Body: "ok",
+        ContentType: "text/plain",
+      }),
+    );
+    result.wrote = true;
+  } catch (error) {
+    const err = error as {
+      name?: string;
+      message?: string;
+      Code?: string;
+      $metadata?: { httpStatusCode?: number };
+    };
+    result.error = {
+      name: err.name ?? "Unknown",
+      status: err.$metadata?.httpStatusCode,
+      message: err.message ?? String(error),
+      code: err.Code,
+    };
+    return result;
+  }
+
+  try {
+    await client.send(new DeleteObjectCommand({ Bucket: config.bucket, Key: key }));
+    result.deleted = true;
+  } catch {
+    // A leftover probe object is harmless; the write is what we're testing.
+  }
+
+  result.ok = true;
+  return result;
+}
