@@ -21,22 +21,31 @@ export const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = "DialogOverlay";
 
+// Lenis keeps driving window scroll while a modal is open. This has to live
+// inside the portal-owned Content: DialogContent's own wrapper renders even
+// when the dialog is closed, so stopping there locks the page on mount.
+let openModalCount = 0;
+
+function DialogScrollLock() {
+  const lenis = useLenis();
+  React.useEffect(() => {
+    if (!lenis) return;
+    openModalCount += 1;
+    lenis.stop();
+    return () => {
+      openModalCount -= 1;
+      if (openModalCount === 0) lenis.start();
+    };
+  }, [lenis]);
+  return null;
+}
+
 export const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     hideClose?: boolean;
   }
 >(({ className, children, hideClose = false, ...props }, ref) => {
-  // Lenis keeps driving window scroll while a modal is mounted unless paused.
-  const lenis = useLenis();
-  React.useEffect(() => {
-    if (!lenis) return;
-    lenis.stop();
-    return () => {
-      lenis.start();
-    };
-  }, [lenis]);
-
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -49,6 +58,7 @@ export const DialogContent = React.forwardRef<
         )}
         {...props}
       >
+        <DialogScrollLock />
         {children}
         {!hideClose && (
           <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm p-1 text-faint transition-colors hover:bg-white/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
