@@ -1,13 +1,9 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  BrowserRouter,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import { RequireAdmin } from "@/components/require-admin";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { PageLoader } from "@/components/states";
 import { AdminLayout } from "@/layouts/admin-layout";
 import { SiteLayout } from "@/layouts/site-layout";
@@ -49,91 +45,82 @@ const queryClient = new QueryClient({
   },
 });
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
-
-  return null;
-}
-
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route element={<SiteLayout />}>
-              <Route index element={<HomePage />} />
-              <Route path="browse" element={<BrowsePage />} />
-              <Route path="downloads/:slug" element={<DownloadDetailPage />} />
-              <Route path="login" element={<LoginPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
+          <SmoothScroll>
+            <Routes>
+              <Route element={<SiteLayout />}>
+                <Route index element={<HomePage />} />
+                <Route path="browse" element={<BrowsePage />} />
+                <Route path="downloads/:slug" element={<DownloadDetailPage />} />
+                <Route path="login" element={<LoginPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
 
-            <Route
-              path="admin"
-              element={
-                <RequireAdmin>
-                  <AdminLayout />
-                </RequireAdmin>
-              }
-            >
               <Route
-                index
+                path="admin"
                 element={
-                  <Suspense fallback={<PageLoader label="Loading dashboard" />}>
-                    <AdminDashboardPage />
-                  </Suspense>
+                  <RequireAdmin>
+                    <AdminLayout />
+                  </RequireAdmin>
                 }
-              />
-              <Route
-                path="downloads"
-                element={
-                  <Suspense fallback={<PageLoader label="Loading releases" />}>
-                    <AdminDownloadsPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="downloads/new"
-                element={
-                  <Suspense fallback={<PageLoader label="Loading editor" />}>
-                    <DownloadEditorPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="downloads/:id"
-                element={
-                  <Suspense fallback={<PageLoader label="Loading editor" />}>
-                    <DownloadEditorPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="categories"
-                element={
-                  <Suspense fallback={<PageLoader label="Loading categories" />}>
-                    <AdminCategoriesPage />
-                  </Suspense>
-                }
-              />
-            </Route>
-          </Routes>
+              >
+                <Route
+                  index
+                  element={
+                    <Suspense fallback={<PageLoader label="Loading dashboard" />}>
+                      <AdminDashboardPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="downloads"
+                  element={
+                    <Suspense fallback={<PageLoader label="Loading releases" />}>
+                      <AdminDownloadsPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="downloads/new"
+                  element={
+                    <Suspense fallback={<PageLoader label="Loading editor" />}>
+                      <DownloadEditorPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="downloads/:id"
+                  element={
+                    <Suspense fallback={<PageLoader label="Loading editor" />}>
+                      <DownloadEditorPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="categories"
+                  element={
+                    <Suspense fallback={<PageLoader label="Loading categories" />}>
+                      <AdminCategoriesPage />
+                    </Suspense>
+                  }
+                />
+              </Route>
+            </Routes>
+          </SmoothScroll>
           <Toaster
             theme="dark"
             position="bottom-right"
             gap={8}
             toastOptions={{
               style: {
-                background: "#16161b",
-                border: "1px solid #2a2a31",
-                color: "#f4f4f5",
-                borderRadius: "10px",
+                background: "#18181b",
+                border: "1px solid #3b3b43",
+                color: "#f2efe8",
+                borderRadius: "4px",
                 fontSize: "13px",
               },
             }}

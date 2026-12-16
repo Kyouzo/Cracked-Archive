@@ -19,7 +19,7 @@ export function PlatformTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded border border-white/10 bg-black/55 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-white/90 backdrop-blur",
+        "inline-flex items-center rounded-sm border border-ink/15 bg-black/65 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink backdrop-blur-sm",
         className,
       )}
     >

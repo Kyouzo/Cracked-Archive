@@ -413,7 +413,7 @@ export function DownloadEditorPage() {
 
           <Card title="Release file" description="Uploaded straight to private storage. Up to 2 GB.">
             {fileKey ? (
-              <div className="flex items-center gap-3 rounded-lg border border-line bg-[#0c0c0f] p-3">
+              <div className="flex items-center gap-3 rounded-lg border border-line bg-well p-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-line text-muted">
                   <FileArchive className="size-4" />
                 </span>

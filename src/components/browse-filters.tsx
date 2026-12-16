@@ -62,7 +62,7 @@ export function BrowseFilters({
       className={cn(
         compact
           ? "flex items-center gap-2"
-          : "flex flex-col gap-2 md:flex-row md:items-center",
+          : "flex flex-col gap-3 rounded-sm border border-line bg-surface p-3 md:flex-row md:items-center",
         className,
       )}
     >
@@ -73,7 +73,7 @@ export function BrowseFilters({
         )}
       >
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint"
+          className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-faint"
           aria-hidden="true"
         />
         <Input
@@ -88,7 +88,7 @@ export function BrowseFilters({
             type="button"
             onClick={() => onSearchChange("")}
             aria-label="Clear search"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-faint transition-colors hover:text-ink"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xs p-1 text-faint transition-colors hover:text-ink"
           >
             <X className="size-3.5" />
           </button>
@@ -136,7 +136,7 @@ export function BrowseFilters({
 
         <div
           className={
-            compact ? "w-36 shrink-0" : "col-span-2 md:col-span-1 md:w-40"
+            compact ? "w-44 shrink-0" : "col-span-2 md:col-span-1 md:w-40"
           }
         >
           <Select
@@ -161,14 +161,14 @@ export function BrowseFilters({
               size="icon"
               onClick={onReset}
               aria-label="Reset filters"
-              className="size-9 shrink-0"
+              className="size-9 shrink-0 border border-line"
             >
               <SlidersHorizontal />
             </Button>
           ) : (
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={onReset}
               className="col-span-2 sm:col-span-1"

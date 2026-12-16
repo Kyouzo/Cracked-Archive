@@ -10,8 +10,11 @@ export function Spinner({ className }: { className?: string }) {
 
 export function PageLoader({ label = "Loading" }: { label?: string }) {
   return (
-    <div className="flex min-h-64 items-center justify-center gap-3 text-sm text-muted">
-      <Spinner />
+    <div
+      role="status"
+      className="flex min-h-64 items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-faint"
+    >
+      <Spinner className="text-accent" />
       <span>{label}…</span>
     </div>
   );
@@ -35,18 +38,26 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-line px-6 py-16 text-center",
+        "relative flex flex-col items-center justify-center rounded-lg border border-dashed border-line-strong bg-surface/40 px-6 py-16 text-center",
         className,
       )}
     >
-      <div className="mb-4 flex size-11 items-center justify-center rounded-lg border border-line bg-white/[0.03] text-faint">
-        <Icon className="size-5" />
+      <span
+        aria-hidden="true"
+        className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.18em] text-faint"
+      >
+        // Empty
+      </span>
+      <div className="mb-4 flex size-12 items-center justify-center rounded-sm border border-line bg-raised text-accent">
+        <Icon className="size-5" aria-hidden="true" />
       </div>
-      <h3 className="text-[15px] font-medium text-ink">{title}</h3>
+      <h3 className="font-display text-xl font-bold tracking-tight text-ink [font-stretch:106%]">
+        {title}
+      </h3>
       {description && (
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">{description}</p>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{description}</p>
       )}
-      {action && <div className="mt-5">{action}</div>}
+      {action && <div className="mt-6">{action}</div>}
     </div>
   );
 }
@@ -63,15 +74,23 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-xl border border-line bg-surface px-6 py-16 text-center"
+      className="relative flex flex-col items-center justify-center rounded-lg border border-danger/25 bg-danger/[0.04] px-6 py-16 text-center"
     >
-      <div className="mb-4 flex size-11 items-center justify-center rounded-lg border border-danger/20 bg-danger/5 text-danger">
-        <AlertCircle className="size-5" />
+      <span
+        aria-hidden="true"
+        className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.18em] text-danger/70"
+      >
+        // Fault
+      </span>
+      <div className="mb-4 flex size-12 items-center justify-center rounded-sm border border-danger/25 bg-danger/10 text-danger">
+        <AlertCircle className="size-5" aria-hidden="true" />
       </div>
-      <h3 className="text-[15px] font-medium text-ink">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">{description}</p>
+      <h3 className="font-display text-xl font-bold tracking-tight text-ink [font-stretch:106%]">
+        {title}
+      </h3>
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{description}</p>
       {onRetry && (
-        <Button variant="secondary" size="sm" className="mt-5" onClick={onRetry}>
+        <Button variant="secondary" size="sm" className="mt-6" onClick={onRetry}>
           Try again
         </Button>
       )}
@@ -84,16 +103,18 @@ export function ConfigNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-5 sm:p-6",
+        "rounded-lg border border-warn/25 bg-warn/[0.05] p-5 sm:p-6",
         className,
       )}
     >
       <div className="flex gap-3.5">
-        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/20 bg-amber-400/10 text-amber-300">
+        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-sm border border-warn/25 bg-warn/10 text-warn">
           <TerminalSquare className="size-4" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-sm font-medium text-ink">Connect Supabase to load the vault</h2>
+          <h2 className="font-display text-base font-bold tracking-tight text-ink">
+            Connect Supabase to load the vault
+          </h2>
           <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted">
             Copy <code className="font-mono text-[12px] text-ink">.env.example</code> to{" "}
             <code className="font-mono text-[12px] text-ink">.env</code>, fill in the project URL

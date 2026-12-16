@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-md bg-white/[0.06]", className)} />;
+  return <div className={cn("animate-pulse rounded-sm bg-ink/[0.06]", className)} />;
 }
 
 export function Separator({ className }: { className?: string }) {

@@ -32,7 +32,7 @@ export function UploadField({
       <Label htmlFor={id}>{label}</Label>
       <div
         className={cn(
-          "mt-2 rounded-lg border border-dashed border-line bg-[#0c0c0f] p-4",
+          "mt-2 rounded-lg border border-dashed border-line bg-well p-4",
           disabled && "opacity-70",
         )}
       >

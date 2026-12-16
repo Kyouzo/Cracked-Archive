@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Palette,
   Syringe,
+  Unlock,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -14,6 +15,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   trainers: Gamepad2,
   "visual-mods": Palette,
   "tools-utilities": Wrench,
+  "cracked-loaders": Unlock,
   performance: Gauge,
   interface: LayoutDashboard,
 };

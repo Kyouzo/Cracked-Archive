@@ -8,7 +8,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.ComponentProps<"
       <select
         ref={ref}
         className={cn(
-          "h-10 w-full appearance-none rounded-md border border-line bg-[#0c0c0f] px-3 pr-9 text-sm text-ink transition-colors hover:border-line-strong focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger/60",
+          "h-10 w-full appearance-none rounded-sm border border-line bg-well px-3 pr-9 text-sm text-ink transition-colors hover:border-line-strong focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger/60",
           className,
         )}
         {...props}

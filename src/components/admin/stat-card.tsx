@@ -18,7 +18,7 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-xl border border-line bg-surface p-5", className)}>
+    <div className={cn("rounded-lg border border-line bg-surface p-5", className)}>
       <div className="flex items-start justify-between gap-3">
         <p className="label-mono">{label}</p>
         <Icon className="size-4 text-faint" aria-hidden="true" />
@@ -26,7 +26,7 @@ export function StatCard({
       {loading ? (
         <Skeleton className="mt-4 h-8 w-20" />
       ) : (
-        <p className="mt-3 text-[26px] font-semibold leading-none tracking-tight text-ink">
+        <p className="mt-3 font-condensed text-[30px] font-bold leading-none tabular-nums tracking-[0.005em] text-ink">
           {value}
         </p>
       )}

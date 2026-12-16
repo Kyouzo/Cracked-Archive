@@ -43,9 +43,12 @@ export function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className={cn("flex flex-col items-center gap-4 sm:flex-row sm:justify-between", className)}
+      className={cn(
+        "flex flex-col items-center gap-4 border-t border-line pt-6 sm:flex-row sm:justify-between",
+        className,
+      )}
     >
-      <p className="font-mono text-[11px] text-faint">
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
         Showing {from}–{to} of {total}
       </p>
 
@@ -56,7 +59,7 @@ export function Pagination({
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
           aria-label="Previous page"
-          className="size-8"
+          className="size-8 border border-line hover:border-line-strong"
         >
           <ChevronLeft />
         </Button>
@@ -65,12 +68,9 @@ export function Pagination({
           typeof item === "number" ? (
             <Button
               key={item}
-              variant={item === page ? "secondary" : "ghost"}
+              variant={item === page ? "primary" : "ghost"}
               size="icon"
-              className={cn(
-                "size-8 font-mono text-[12px]",
-                item === page && "border-accent/40 bg-accent/10 text-accent",
-              )}
+              className="size-8 font-mono text-[12px] tabular-nums"
               onClick={() => onPageChange(item)}
               aria-current={item === page ? "page" : undefined}
             >
@@ -93,7 +93,7 @@ export function Pagination({
           onClick={() => onPageChange(page + 1)}
           disabled={page >= pageCount}
           aria-label="Next page"
-          className="size-8"
+          className="size-8 border border-line hover:border-line-strong"
         >
           <ChevronRight />
         </Button>

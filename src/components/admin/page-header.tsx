@@ -23,7 +23,12 @@ export function PageHeader({
     >
       <div className="min-w-0">
         {label && <p className="label-mono">{label}</p>}
-        <h1 className={cn("text-2xl font-semibold tracking-tight text-ink", label && "mt-2")}>
+        <h1
+          className={cn(
+            "font-condensed text-[2rem] font-black uppercase leading-[0.9] tracking-[-0.005em] text-ink",
+            label && "mt-2.5",
+          )}
+        >
           {title}
         </h1>
         {description && (
